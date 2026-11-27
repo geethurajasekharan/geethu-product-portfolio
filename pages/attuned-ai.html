@@ -113,6 +113,28 @@
     </div>
   </section>
 
+  <section style="background:#101214; border-bottom:1px solid #24282D;">
+    <div style="max-width:1180px; margin:0 auto; padding:72px 32px 80px;">
+      <div style="font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#D8B34A;">What the team says</div>
+      <blockquote style="margin:22px 0 0; padding:40px 44px; background:linear-gradient(140deg,#20232A 0%,#15171A 100%); border:1px solid #2C3036; border-left:3px solid #D8B34A; border-radius:24px;">
+        <p style="margin:0; font-size:clamp(18px,1.9vw,23px); line-height:1.6; letter-spacing:-0.015em; color:#EFE9DF; max-width:62ch; text-wrap:pretty;">“She's the kind of PM every team needs. Technical enough to really make decisions alongside engineering, always on top of the details, and great at knowing when to cut scope to keep us on track. What stood out most to me was her <strong style="color:#F6F2EA;">instinct to test early and fast</strong> — honestly one of the most valuable skills a PM can have. She led our main AI chatbot and was always thinking through the edge cases the rest of us would've missed, making solid calls even when things were moving fast.”</p>
+        <footer style="margin-top:28px; display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
+          <img src="../assets/estefania.png" alt="Estefanía Campuzano" style="width:52px; height:52px; border-radius:50%; object-fit:cover; flex:0 0 auto; border:1px solid #3E434A;">
+          <div style="flex:1 1 240px;">
+            <div style="font-size:17px; font-weight:700; color:#F6F2EA; letter-spacing:-0.015em;">Estefanía Campuzano</div>
+            <div style="margin-top:3px; font-size:14px; line-height:1.5; color:#B7B2A9;">Founder, Attuned AI · LinkedIn recommendation, August 2026</div>
+          </div>
+          <button type="button" onClick="{{ toggleProof }}" style="flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:999px; border:1px solid #3E434A; background:transparent; color:#D8B34A; font-family:'Instrument Sans', Helvetica, Arial, sans-serif; font-size:14px; font-weight:600; cursor:pointer;" style-hover="border-color:#D8B34A; color:#EFCC6E;">{{ proofLabel }}</button>
+        </footer>
+      </blockquote>
+      <sc-if value="{{ showProof }}" hint-placeholder-val="{{ false }}">
+        <figure style="margin:16px 0 0; background:#FFFFFF; border:1px solid #2C3036; border-radius:24px; padding:22px 24px;">
+          <img src="../assets/estefania-linkedin.png" alt="LinkedIn recommendation from Estefanía Campuzano" style="display:block; width:100%; height:auto; border-radius:8px;">
+        </figure>
+      </sc-if>
+    </div>
+  </section>
+
   <section id="problem" style="background:#141619; border-bottom:1px solid #24282D;">
     <div style="max-width:1180px; margin:0 auto; padding:80px 32px 88px;">
       <div style="font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#D8B34A;">Research · the problem</div>
@@ -324,8 +346,12 @@ class Component extends DCLogic {
     { value: "<15%", label: "Target misattribution", note: "Age-stage quality threshold" },
     { value: "10%", label: "Release threshold", note: "Hard ceiling for misattribution rate" }
   ];
+  state = { showProof: false };
   renderVals() {
-    return { quotes: this.QUOTES, personaRows: this.PERSONA_ROWS, features: this.FEATURES, decisions: this.DECISIONS, metrics: this.METRICS };
+    return { showProof: this.state.showProof,
+      proofLabel: this.state.showProof ? "Hide original" : "See the original",
+      toggleProof: () => this.setState(s => ({ showProof: !s.showProof })),
+      quotes: this.QUOTES, personaRows: this.PERSONA_ROWS, features: this.FEATURES, decisions: this.DECISIONS, metrics: this.METRICS };
   }
 }
 </script>
